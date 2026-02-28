@@ -1,9 +1,12 @@
 import { useAuthActions } from "@convex-dev/auth/react";
-import { Authenticated, Unauthenticated } from "convex/react";
+import { Authenticated, Unauthenticated, useQuery } from "convex/react";
 import { Link, NavLink, Outlet } from "react-router";
+import { api } from "../../convex/_generated/api";
 
 export default function Layout() {
   const { signOut } = useAuthActions();
+  const user = useQuery(api.users.getUser);
+
   return (
     <div>
       <nav className="bg-base-300 p-4 flex justify-between">
@@ -26,9 +29,14 @@ export default function Layout() {
         {/* user info */}
         <div>
           <Authenticated>
-            <button className="btn btn-sm" onClick={() => signOut()}>
-              Logout
-            </button>
+            <div className="flex items-center gap-2">
+              <span className="text-sm font-bold text-primary">
+                🧑‍🦱 {user?.email.split("@")[0]}
+              </span>
+              <button className="btn btn-sm" onClick={() => signOut()}>
+                Logout
+              </button>
+            </div>
           </Authenticated>
           <Unauthenticated>
             <Link to="/login">
