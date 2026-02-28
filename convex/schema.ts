@@ -12,5 +12,12 @@ export default defineSchema({
     content: v.string(),
     authorId: v.id("users"),
     authorName: v.string(),
+    numComments: v.optional(v.number()),
   }),
+  comment: defineTable({
+    postId: v.id("post"),
+    content: v.string(),
+    authorId: v.id("users"),
+    authorName: v.string(),
+  }).index("postId", ["postId"]),
 });

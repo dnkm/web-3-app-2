@@ -19,12 +19,6 @@ export default function Layout() {
           >
             Home
           </NavLink>
-          <NavLink
-            to="/login"
-            className={({ isActive }) => (isActive ? "text-primary" : "")}
-          >
-            Login
-          </NavLink>
         </div>
 
         {/* user info */}
