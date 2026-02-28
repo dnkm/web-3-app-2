@@ -18,7 +18,8 @@
     "convex": "^1.31.7",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
-    "react-router": "^7.13.1"
+    "react-router": "^7.13.1",
+    "together-ai": "^0.37.0"
   },
   "devDependencies": {
     "@convex-dev/eslint-plugin": "^1.1.1",
