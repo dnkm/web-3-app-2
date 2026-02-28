@@ -1,5 +1,6 @@
 import { useMutation, usePaginatedQuery, useQuery } from "convex/react";
 import { api } from "../../convex/_generated/api";
+import { Link } from "react-router";
 
 export default function HomePage() {
   const {
@@ -43,6 +44,9 @@ function Post({ post }) {
           Delete
         </button>
       )}
+      <Link to={`/posts/${post._id}`}>
+        <button className="btn btn-sm ml-4">View Details</button>
+      </Link>
     </div>
   );
 }

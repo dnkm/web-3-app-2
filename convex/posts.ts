@@ -42,6 +42,19 @@ export const getPosts = query({
   },
 });
 
+export const getPost = query({
+  args: {
+    postId: v.id("post"),
+  },
+  handler: async (ctx, { postId }) => {
+    const post = await ctx.db.get(postId);
+    if (!post) {
+      throw new Error("Post not found");
+    }
+    return post;
+  },
+});
+
 export const deletePost = mutation({
   args: {
     postId: v.id("post"),
