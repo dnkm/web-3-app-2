@@ -1,10 +1,11 @@
 import { useAuthActions } from "@convex-dev/auth/react";
 import { Authenticated, Unauthenticated, useQuery } from "convex/react";
-import { Link, NavLink, Outlet } from "react-router";
+import { Link, NavLink, Outlet, useNavigate } from "react-router";
 import { api } from "../../convex/_generated/api";
 
 export default function Layout() {
   const { signOut } = useAuthActions();
+  const navigate = useNavigate();
   const user = useQuery(api.users.getUser);
 
   return (
@@ -33,7 +34,16 @@ export default function Layout() {
               <span className="text-sm font-bold text-primary">
                 🧑‍🦱 {user?.email.split("@")[0]}
               </span>
-              <button className="btn btn-sm" onClick={() => signOut()}>
+              <button
+                className="btn btn-primary btn-sm"
+                onClick={() => navigate("/create-post")}
+              >
+                Post
+              </button>
+              <button
+                className="btn btn-neutral btn-sm"
+                onClick={() => signOut()}
+              >
                 Logout
               </button>
             </div>

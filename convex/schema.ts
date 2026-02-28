@@ -7,4 +7,10 @@ import { authTables } from "@convex-dev/auth/server";
 // The schema provides more precise TypeScript types.
 export default defineSchema({
   ...authTables,
+  post: defineTable({
+    title: v.string(),
+    content: v.string(),
+    authorId: v.id("users"),
+    authorName: v.string(),
+  }),
 });
