@@ -35,3 +35,26 @@ export const getPosts = query({
     return posts;
   },
 });
+
+export const deletePost = mutation({
+  args: {
+    postId: v.id("post"),
+  },
+  handler: async (ctx, { postId }) => {
+    const userId = await getAuthUserId(ctx);
+    if (!userId) {
+      throw new Error("Not authenticated");
+    }
+
+    const post = await ctx.db.get(postId);
+    if (!post) {
+      throw new Error("Post not found");
+    }
+
+    if (post.authorId !== userId) {
+      throw new Error("Not authorized to delete this post");
+    }
+
+    await ctx.db.delete(postId);
+  },
+});
