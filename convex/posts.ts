@@ -1,6 +1,7 @@
 import { getAuthUserId } from "@convex-dev/auth/server";
 import { mutation, query } from "./_generated/server";
 import { v } from "convex/values";
+import { paginationOptsValidator } from "convex/server";
 
 export const createPost = mutation({
   args: {
@@ -29,9 +30,14 @@ export const createPost = mutation({
 });
 
 export const getPosts = query({
-  args: {},
-  handler: async (ctx) => {
-    const posts = await ctx.db.query("post").collect();
+  args: {
+    paginationOpts: paginationOptsValidator,
+  },
+  handler: async (ctx, { paginationOpts }) => {
+    const posts = await ctx.db
+      .query("post")
+      .order("desc")
+      .paginate(paginationOpts);
     return posts;
   },
 });

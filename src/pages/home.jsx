@@ -1,8 +1,12 @@
-import { useMutation, useQuery } from "convex/react";
+import { useMutation, usePaginatedQuery, useQuery } from "convex/react";
 import { api } from "../../convex/_generated/api";
 
 export default function HomePage() {
-  const posts = useQuery(api.posts.getPosts);
+  const {
+    results: posts,
+    status,
+    loadMore,
+  } = usePaginatedQuery(api.posts.getPosts, {}, { initialNumItems: 3 });
 
   return (
     <div className="container mx-auto p-4">
@@ -12,6 +16,11 @@ export default function HomePage() {
         {posts?.map((post) => (
           <Post key={post._id} post={post} />
         ))}
+        {status === "CanLoadMore" && (
+          <button className="btn" onClick={() => loadMore(3)}>
+            Load More
+          </button>
+        )}
       </div>
     </div>
   );
